@@ -44,6 +44,10 @@ NVector(x1::T, x::Vararg{T,N}) where {T,N} = NVector{T,N+1}((x1, x...))
 @inline Base.setindex!(A::RRPermArray{<:RGBX,<:Number,N}, val::AbstractRGB, i::Vararg{Int,N}) where N =
     setindex!(parent(parent(parent(A))), NVector(red(val), green(val), blue(val)), :, i...)
 
+# Resolve the overlap with Base's zero-dimensional ReinterpretArray setter.
+@inline Base.setindex!(A::RRPermArray{C,S,0,P}, val::AbstractRGB) where {C<:RGBX,S<:Number,P<:SubArray{S}} =
+    setindex!(parent(parent(parent(A))), NVector(red(val), green(val), blue(val)), :)
+
 """
     channelview(A)
 

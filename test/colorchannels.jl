@@ -317,6 +317,13 @@ end
     end
 end
 
+@testset "Zero-dimensional RGBX" begin
+    channels = Float32[0.1, 0.2, 0.3]
+    v = colorview(RGBX, channels)
+    v[] = RGB{Float32}(0.4, 0.5, 0.6)
+    @test channels == Float32[0.4, 0.5, 0.6]
+end
+
 @testset "Gray+Alpha" begin
     for T in (AGray, GrayA)
         a = [0.1f0 0.2f0; 0.3f0 0.4f0; 0.5f0 0.6f0]'
